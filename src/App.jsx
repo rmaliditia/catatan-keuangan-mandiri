@@ -1,6 +1,7 @@
-// src/App.jsx (Integrasi PR 2 - TransactionForm + TransactionList)
+// src/App.jsx (Integrasi Lengkap PR 3 - SummaryCards + Form + List)
 import { useState, useEffect } from "react";
 import "./App.css";
+import SummaryCards from "./components/SummaryCards";
 import TransactionForm from "./components/TransactionForm";
 import TransactionList from "./components/TransactionList";
 
@@ -59,6 +60,8 @@ function App() {
         <h1>Catatan Keuangan Pribadi</h1>
         <p>Kelola pemasukan, pengeluaran, dan saldo harianmu</p>
       </header>
+
+      <SummaryCards transactions={transactions} />
 
       <section className="kartu">
         <h2>Tambah Transaksi Baru</h2>
