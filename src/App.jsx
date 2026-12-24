@@ -57,7 +57,7 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
-        <h1>Catatan Keuangan Harian</h1>
+<h1>Catatan Keuangan & Arus Kas</h1>
         <p>Kelola pemasukan, pengeluaran, dan saldo harianmu</p>
       </header>
 
