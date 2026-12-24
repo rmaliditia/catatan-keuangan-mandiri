@@ -1,30 +1,31 @@
-// src/App.jsx (Kerangka Awal - Fondasi Proyek)
-import { useState, useEffect } from "react";
-import "./App.css";
+// src/App.jsx (Integrasi PR 1 - TransactionForm)
+import { useState, useEffect } from 'react';
+import './App.css';
+import TransactionForm from './components/TransactionForm';
 
-const STORAGE_KEY = "catatan-keuangan-data";
+const STORAGE_KEY = 'catatan-keuangan-data';
 
 const INITIAL_TRANSACTIONS = [
   {
     id: 1798070400001,
-    title: "Uang saku bulanan",
+    title: 'Uang saku bulanan',
     amount: 1500000,
-    type: "Pemasukan",
-    category: "Uang Saku",
-    date: "2026-12-20",
+    type: 'Pemasukan',
+    category: 'Uang Saku',
+    date: '2026-12-20',
   },
   {
     id: 1798070400002,
-    title: "Makan siang kantin",
+    title: 'Makan siang kantin',
     amount: 20000,
-    type: "Pengeluaran",
-    category: "Konsumsi",
-    date: "2026-12-24",
+    type: 'Pengeluaran',
+    category: 'Konsumsi',
+    date: '2026-12-24',
   },
 ];
 
 function App() {
-  const [transactions] = useState(() => {
+  const [transactions, setTransactions] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (!saved) return INITIAL_TRANSACTIONS;
@@ -43,6 +44,10 @@ function App() {
     }
   }, [transactions]);
 
+  const handleAddTransaction = (newTransaction) => {
+    setTransactions([...transactions, newTransaction]);
+  };
+
   return (
     <div className="wadah">
       <header className="header-app">
@@ -51,10 +56,13 @@ function App() {
       </header>
 
       <section className="kartu">
-        <h2>Fondasi Proyek Siap</h2>
-        <p style={{ margin: 0, fontSize: "14px", color: "#4B5563" }}>
-          Total transaksi tersimpan di localStorage:{" "}
-          <strong>{transactions.length}</strong>
+        <h2>Tambah Transaksi Baru</h2>
+        <TransactionForm onAddTransaction={handleAddTransaction} />
+      </section>
+
+      <section className="kartu">
+        <p style={{ margin: 0, fontSize: '14px', color: '#4B5563' }}>
+          Total transaksi tersimpan di localStorage: <strong>{transactions.length}</strong>
         </p>
       </section>
     </div>
